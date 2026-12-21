@@ -1,14 +1,5 @@
 
 ---
-layout: post
-title: "The Growing Threat of Swatting Campaigns and Synthetic Voice Technology"
-categories:
-  - Threat Intelligence
-  - Cybercrime
-description: "Examining the rise of swatting campaigns, synthetic voice technology, and the challenges facing law enforcement."
----
-
-## FBI Establishes National Swatting Database
 
 The Federal Bureau of Investigation (FBI) has established a national online database to better address the growing problem of swatting. Chief Scott Schubert with the FBI's Criminal Justice Information Services told NBC News that the agency created the database in May 2023 to improve information sharing between law enforcement agencies and departments regarding swatting incidents.
 
