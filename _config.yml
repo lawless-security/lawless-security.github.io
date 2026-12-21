@@ -1,0 +1,7 @@
+
+title: Lawless Security
+description: Where cyber and security converge.
+url: "https://lawless-security.github.io"
+baseurl: ""
+markdown: kramdown
+permalink: /research/:year/:month/:day/:title/
