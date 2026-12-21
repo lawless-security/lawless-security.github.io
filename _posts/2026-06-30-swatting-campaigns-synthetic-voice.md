@@ -2,7 +2,6 @@
 ---
 layout: post
 title: "The Growing Threat of Swatting Campaigns and Synthetic Voice Technology"
-date: 2023-06-30
 categories:
   - Threat Intelligence
   - Cybercrime
