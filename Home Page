@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lawless Security | Independent Cybersecurity Research</title>
+  <meta name="description" content="Independent cybersecurity research, threat intelligence, and analysis focused on operational technology, vulnerabilities, and emerging threats.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #263442;
+      line-height: 1.7;
+    }
+
+    header {
+      border-bottom: 1px solid #e5e9ed;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #182c3e;
+    }
+
+    .brand span {
+      color: #6486a2;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #465563;
+      margin-left: 25px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #527c9d;
+    }
+
+    .hero {
+      padding: 105px 10%;
+      background: #f3f6f8;
+      border-bottom: 1px solid #e5e9ed;
+    }
+
+    .eyebrow {
+      color: #6686a1;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: #1b3043;
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.12;
+      max-width: 800px;
+      margin: 24px 0;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #647381;
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 13px 25px;
+      background: #263f55;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    section {
+      padding: 75px 10%;
+    }
+
+    .section-label {
+      color: #6686a1;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      color: #1b3043;
+      font-size: 30px;
+      margin: 12px 0;
+    }
+
+    .section-intro {
+      color: #6c7b88;
+      max-width: 650px;
+      margin-bottom: 35px;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .research-card {
+      padding: 27px;
+      border: 1px solid #e3e9ee;
+      background: white;
+      transition: border-color 0.2s;
+    }
+
+    .research-card:hover {
+      border-color: #8ba7bd;
+    }
+
+    .research-card h3 {
+      color: #263f55;
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .research-card p {
+      color: #72808c;
+      font-size: 14px;
+    }
+
+    .about {
+      background: #f5f7f9;
+    }
+
+    .about p {
+      max-width: 760px;
+      color: #62717e;
+      margin-top: 15px;
+    }
+
+    footer {
+      padding: 30px 10%;
+      border-top: 1px solid #e5e9ed;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      color: #82909c;
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 20px 6%;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 15px;
+      }
+
+      .hero {
+        padding: 75px 7%;
+      }
+
+      section {
+        padding: 60px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">LAWLESS <span>SECURITY</span></div>
+
+  <nav>
+    <a href="#research">Research</a>
+    <a href="#focus">Focus Areas</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">Independent Cybersecurity Research</div>
+
+    <h1>Understanding the threats behind the technology.</h1>
+
+    <p>
+      Independent research and analysis exploring the evolving
+      cybersecurity landscape, emerging threats, and the security
+      of interconnected digital and operational environments.
+    </p>
+
+    <a class="button" href="#research">EXPLORE RESEARCH</a>
+  </div>
+
+  <section id="research">
+    <div class="section-label">Latest Publications</div>
+    <h2>Research & Analysis</h2>
+
+    <p class="section-intro">
+      Original research, technical investigations, and analytical
+      perspectives on today's cybersecurity challenges.
+    </p>
+
+    <p style="color:#82909c; font-size:14px;">
+      Research publications coming soon.
+    </p>
+  </section>
+
+  <section id="focus">
+    <div class="section-label">Areas of Research</div>
+    <h2>Research Focus</h2>
+
+    <p class="section-intro">
+      Exploring security challenges across technology,
+      infrastructure, and the broader threat landscape.
+    </p>
+
+    <div class="research-grid">
+
+      <div class="research-card">
+        <h3>OT & ICS Security</h3>
+        <p>
+          Industrial control systems, operational technology,
+          critical infrastructure, and industrial threat activity.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <h3>Threat Intelligence</h3>
+        <p>
+          Threat actors, adversary behavior, campaigns,
+          intelligence analysis, and evolving TTPs.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <h3>Vulnerability Research</h3>
+        <p>
+          Vulnerability analysis, exploitation trends,
+          exposure management, and emerging security flaws.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <h3>Incident Response</h3>
+        <p>
+          Defensive strategies, incident investigations,
+          detection, containment, and lessons learned.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <h3>Supply Chain Security</h3>
+        <p>
+          Third-party exposure, vendor risk, software supply
+          chains, and interconnected dependencies.
+        </p>
+      </div>
+
+      <div class="research-card">
+        <h3>Security Strategy</h3>
+        <p>
+          Cybersecurity governance, risk management,
+          resilience, and organizational security.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="section-label">About the Publication</div>
+    <h2>About Lawless Security</h2>
+
+    <p>
+      Lawless Security is an independent cybersecurity research
+      initiative focused on understanding emerging threats,
+      examining security challenges, and translating research
+      into meaningful insights.
+    </p>
+
+    <p>
+      Through technical research, threat intelligence, and
+      analytical reporting, the publication aims to contribute
+      to a deeper understanding of the evolving cybersecurity
+      landscape.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Lawless Security</span>
+  <span>Independent Cybersecurity Research</span>
+</footer>
+
+</body>
+</html>
