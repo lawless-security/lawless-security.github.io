@@ -217,19 +217,35 @@
     <a class="button" href="#research">EXPLORE RESEARCH</a>
   </div>
 
-  <section id="research">
-    <div class="section-label">Latest Publications</div>
-    <h2>Research & Analysis</h2>
+ <section id="research">
+    <div class="section-heading">
+        <p class="eyebrow">LATEST PUBLICATIONS</p>
+        <h2>Research & Analysis</h2>
+        <p>Cybersecurity research, threat intelligence, and analysis of emerging risks.</p>
+    </div>
 
-    <p class="section-intro">
-      Original research, technical investigations, and analytical
-      perspectives on today's cybersecurity challenges.
-    </p>
+    <div class="research-grid">
+        {% for post in site.posts %}
+        <article class="research-card">
+            <p class="research-category">
+                {{ post.categories | join: " / " }}
+            </p>
 
-    <p style="color:#82909c; font-size:14px;">
-      Research publications coming soon.
-    </p>
-  </section>
+            <h3>
+                <a href="{{ post.url | relative_url }}">
+                    {{ post.title }}
+                </a>
+            </h3>
+
+            <p>{{ post.description }}</p>
+
+            <a class="read-more" href="{{ post.url | relative_url }}">
+                Read Publication →
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
 
   <section id="focus">
     <div class="section-label">Areas of Research</div>
