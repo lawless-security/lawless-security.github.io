@@ -1,14 +1,12 @@
 ---
 layout: resource
 title: "Blueprint for Email Security Platforms"
-description: "An examination of the evolving email threat landscape, common security challenges, and architectural approaches to evaluating email security platforms."
 resource_type: "Research Note"
 date: 2026-12-21
 categories:
   - Email Security
   - Security Architecture
 ---
-
 
 Email remains a primary attack vector for organizations, providing threat actors with an inexpensive way to conduct social engineering campaigns while creating significant operational and financial costs for targeted companies. As phishing techniques evolve and artificial intelligence becomes more accessible, organizations face increasing challenges in identifying malicious messages and protecting employee inboxes.
 
