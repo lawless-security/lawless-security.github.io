@@ -1,0 +1,188 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} | Lawless Security</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: #263445;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 0 25px;
+    }
+
+    header {
+      border-bottom: 1px solid #e5e9ee;
+      padding: 25px 0;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #17283d;
+      text-decoration: none;
+    }
+
+    nav {
+      margin-top: 18px;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 12px;
+      color: #526174;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .article {
+      padding: 65px 0 90px;
+    }
+
+    .eyebrow {
+      color: #6685a2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #17283d;
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .description {
+      color: #647184;
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+
+    .metadata {
+      color: #8793a1;
+      font-size: 12px;
+      border-bottom: 1px solid #e5e9ee;
+      padding-bottom: 25px;
+      margin-bottom: 35px;
+    }
+
+    .content {
+      color: #465563;
+      font-size: 15px;
+    }
+
+    .content h2 {
+      color: #17283d;
+      font-size: 22px;
+      margin: 35px 0 12px;
+    }
+
+    .content p, .content ul, .content ol {
+      margin-bottom: 18px;
+    }
+
+    .content ul, .content ol {
+      padding-left: 25px;
+    }
+
+    .content a {
+      color: #47749b;
+    }
+
+    .source {
+      margin-top: 45px;
+      padding: 22px;
+      background: #f5f7f9;
+      border-left: 3px solid #6685a2;
+      font-size: 13px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 40px;
+      color: #47749b;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer {
+      border-top: 1px solid #e5e9ee;
+      padding: 25px 0;
+      color: #8793a1;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="{{ '/' | relative_url }}">LAWLESS SECURITY</a>
+    <nav>
+      <a href="{{ '/' | relative_url }}">HOME</a>
+      <a href="{{ '/research/' | relative_url }}">RESEARCH</a>
+      <a href="{{ '/resources/' | relative_url }}">CYBER RESOURCES</a>
+      <a href="{{ '/' | relative_url }}#focus">FOCUS AREAS</a>
+      <a href="{{ '/' | relative_url }}#about">ABOUT</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container article">
+  <div class="eyebrow">CYBER RESOURCE</div>
+
+  <h1>{{ page.title }}</h1>
+
+  {% if page.description %}
+    <p class="description">{{ page.description }}</p>
+  {% endif %}
+
+  <div class="metadata">
+    {{ page.resource_type }} 
+    {% if page.date %} | {{ page.date | date: "%B %d, %Y" }}{% endif %}
+    {% if page.source %} | Source: {{ page.source }}{% endif %}
+  </div>
+
+  <div class="content">
+    {{ content }}
+  </div>
+
+  {% if page.external_url %}
+    <div class="source">
+      <strong>Original Resource:</strong><br>
+      <a href="{{ page.external_url }}" target="_blank" rel="noopener noreferrer">
+        Visit Original Source ↗
+      </a>
+    </div>
+  {% endif %}
+
+  <a class="back" href="{{ '/resources/' | relative_url }}">
+    ← BACK TO CYBER RESOURCES
+  </a>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Lawless Security. Independent Cybersecurity Research.
+  </div>
+</footer>
+</body>
+</html>
