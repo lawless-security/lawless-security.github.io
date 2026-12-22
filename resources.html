@@ -307,27 +307,47 @@ permalink: /resources/
   </div>
 
   <section class="resource-section" data-category="notes">
-    <div class="section-heading">
-      <h2>Research Notes</h2>
-      <span>ORIGINAL MATERIAL</span>
-    </div>
+  <div class="section-heading">
+    <h2>Research Notes</h2>
+    <span>ORIGINAL MATERIAL</span>
+  </div>
 
-   <a href="/resources/blueprint-for-email-security-platforms/">
-  Blueprint for Email Security Platforms
-</a>
+  {% assign research_notes = site.resources | where: "resource_type", "Research Note" | sort: "date" | reverse %}
 
+  {% for resource in research_notes %}
     <article class="resource-card">
       <div class="resource-meta">
-        <span class="resource-type">Research Note</span>
-        <span class="resource-date">Coming soon</span>
+        <span class="resource-type">{{ resource.resource_type }}</span>
+
+        {% if resource.date %}
+          <span class="resource-date">
+            {{ resource.date | date: "%B %d, %Y" }}
+          </span>
+        {% endif %}
       </div>
-      <h3>Original Research Notes</h3>
-      <p>
-        Short-form analysis, observations, and cybersecurity notes
-        developed through independent research.
-      </p>
+
+      <h3>
+        <a href="{{ resource.url | relative_url }}">
+          {{ resource.title }}
+        </a>
+      </h3>
+
+      <p>{{ resource.description }}</p>
+
+      {% if resource.source %}
+        <div class="resource-source">
+          Source: {{ resource.source }}
+        </div>
+      {% endif %}
+
+      <a href="{{ resource.url | relative_url }}" class="resource-link">
+        VIEW RESOURCE →
+      </a>
     </article>
-  </section>
+  {% else %}
+    <p>No research notes have been published yet.</p>
+  {% endfor %}
+</section>
 
   <section class="resource-section" data-category="papers">
     <div class="section-heading">
