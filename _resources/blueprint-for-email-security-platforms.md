@@ -9,7 +9,6 @@ categories:
   - Security Architecture
 ---
 
-# Blueprint for Email Security Platforms
 
 Email remains a primary attack vector for organizations, providing threat actors with an inexpensive way to conduct social engineering campaigns while creating significant operational and financial costs for targeted companies. As phishing techniques evolve and artificial intelligence becomes more accessible, organizations face increasing challenges in identifying malicious messages and protecting employee inboxes.
 
