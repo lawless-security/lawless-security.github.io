@@ -1,0 +1,272 @@
+
+---
+layout: null
+permalink: /research/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Research Archive | Lawless Security</title>
+  <meta name="description" content="Browse all independent cybersecurity research and threat intelligence publications from Lawless Security.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #263442;
+      line-height: 1.7;
+    }
+
+    header {
+      border-bottom: 1px solid #e5e9ed;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #182c3e;
+    }
+
+    .brand span {
+      color: #6486a2;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #465563;
+      margin-left: 25px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #527c9d;
+    }
+
+    .hero {
+      padding: 75px 10%;
+      background: #f3f6f8;
+      border-bottom: 1px solid #e5e9ed;
+    }
+
+    .eyebrow {
+      color: #6686a1;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: #1b3043;
+      font-size: clamp(36px, 5vw, 52px);
+      line-height: 1.15;
+      margin: 20px 0;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #647381;
+      font-size: 16px;
+    }
+
+    section {
+      padding: 65px 10%;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .research-card {
+      padding: 27px;
+      border: 1px solid #e3e9ee;
+      background: white;
+      transition: border-color 0.2s;
+    }
+
+    .research-card:hover {
+      border-color: #8ba7bd;
+    }
+
+    .research-category {
+      color: #6686a1;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .research-card h2 {
+      color: #263f55;
+      font-size: 18px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .research-card h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .research-card h2 a:hover {
+      color: #6686a1;
+    }
+
+    .post-date {
+      color: #82909c;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .research-card p {
+      color: #72808c;
+      font-size: 14px;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 15px;
+      color: #527c9d;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: #527c9d;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 30px 10%;
+      border-top: 1px solid #e5e9ed;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      color: #82909c;
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 20px 6%;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 15px;
+      }
+
+      .hero {
+        padding: 60px 7%;
+      }
+
+      section {
+        padding: 50px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">LAWLESS <span>SECURITY</span></div>
+
+  <nav>
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="{{ '/research/' | relative_url }}">Research</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">Lawless Security Publications</div>
+
+    <h1>Research Archive</h1>
+
+    <p>
+      Explore all published cybersecurity research, threat intelligence,
+      and analysis examining emerging threats and security challenges
+      across digital and operational environments.
+    </p>
+
+    <a class="back-link" href="{{ '/' | relative_url }}">
+      ← Back to Homepage
+    </a>
+  </div>
+
+  <section>
+    <div class="research-grid">
+
+      {% for post in site.posts %}
+      <article class="research-card">
+
+        <p class="research-category">
+          {{ post.categories | join: " / " }}
+        </p>
+
+        <h2>
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+          </a>
+        </h2>
+
+        <p class="post-date">
+          {{ post.date | date: "%B %d, %Y" }}
+        </p>
+
+        <p>
+          {% if post.description %}
+            {{ post.description }}
+          {% else %}
+            {{ post.excerpt | strip_html | truncate: 160 }}
+          {% endif %}
+        </p>
+
+        <a class="read-more" href="{{ post.url | relative_url }}">
+          Read Publication →
+        </a>
+
+      </article>
+      {% endfor %}
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Lawless Security</span>
+  <span>Independent Cybersecurity Research</span>
+</footer>
+
+</body>
+</html>
