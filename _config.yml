@@ -5,3 +5,7 @@ url: "https://lawless-security.github.io"
 baseurl: ""
 markdown: kramdown
 permalink: /research/:year/:month/:day/:title/
+collections:
+  resources:
+    output: true
+    permalink: /resources/:name/
