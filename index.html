@@ -151,7 +151,43 @@
     .about {
       background: #f5f7f9;
     }
+.research-category {
+    color: #6686a1;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
 
+.post-date {
+    color: #82909c;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.research-card h3 a {
+    color: #263f55;
+    text-decoration: none;
+}
+
+.research-card h3 a:hover {
+    color: #6686a1;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 15px;
+    color: #527c9d;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.archive-link {
+    text-align: center;
+    margin-top: 35px;
+}
     .about p {
       max-width: 760px;
       color: #62717e;
@@ -218,15 +254,17 @@
     <a class="button" href="#research">EXPLORE RESEARCH</a>
   </div>
 
- <section id="research">
+<section id="research">
     <div class="section-heading">
         <p class="eyebrow">LATEST PUBLICATIONS</p>
         <h2>Research & Analysis</h2>
-        <p>Cybersecurity research, threat intelligence, and analysis of emerging risks.</p>
+        <p class="section-intro">
+            Cybersecurity research, threat intelligence, and analysis of emerging risks.
+        </p>
     </div>
 
     <div class="research-grid">
-        {% for post in site.posts %}
+        {% for post in site.posts limit:2 %}
         <article class="research-card">
             <p class="research-category">
                 {{ post.categories | join: " / " }}
@@ -238,13 +276,29 @@
                 </a>
             </h3>
 
-            <p>{{ post.description }}</p>
+            <p class="post-date">
+                {{ post.date | date: "%B %d, %Y" }}
+            </p>
+
+            <p>
+                {% if post.description %}
+                    {{ post.description }}
+                {% else %}
+                    {{ post.excerpt | strip_html | truncate: 160 }}
+                {% endif %}
+            </p>
 
             <a class="read-more" href="{{ post.url | relative_url }}">
                 Read Publication →
             </a>
         </article>
         {% endfor %}
+    </div>
+
+    <div class="archive-link">
+        <a class="button" href="{{ '/research/' | relative_url }}">
+            VIEW ALL RESEARCH
+        </a>
     </div>
 </section>
 
