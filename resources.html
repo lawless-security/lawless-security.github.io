@@ -298,86 +298,71 @@ permalink: /resources/
     </p>
   </div>
 
-  <div class="filter-bar">
-    <button class="filter-button active" data-filter="all">ALL RESOURCES</button>
-    <button class="filter-button" data-filter="notes">RESEARCH NOTES</button>
-    <button class="filter-button" data-filter="papers">RESEARCH PAPERS</button>
-    <button class="filter-button" data-filter="references">REFERENCE MATERIALS</button>
-    <button class="filter-button" data-filter="tools">TOOLS & RESOURCES</button>
-  </div>
+  
+{% assign categories = "Research Note|Research Paper|Reference Material|Tool" | split: "|" %}
 
-  <section class="resource-section" data-category="notes">
-  <div class="section-heading">
-    <h2>Research Notes</h2>
-    <span>ORIGINAL MATERIAL</span>
-  </div>
+{% for category in categories %}
 
-  {% assign research_notes = site.resources | where: "resource_type", "Research Note" | sort: "date" | reverse %}
+  {% assign category_resources = site.resources | where: "resource_type", category | sort: "date" | reverse %}
 
-  {% for resource in research_notes %}
-    <article class="resource-card">
-      <div class="resource-meta">
-        <span class="resource-type">{{ resource.resource_type }}</span>
+  <section class="resource-section"
+    data-category="{% if category == 'Research Note' %}notes{% elsif category == 'Research Paper' %}papers{% elsif category == 'Reference Material' %}references{% elsif category == 'Tool' %}tools{% endif %}">
 
-        {% if resource.date %}
-          <span class="resource-date">
-            {{ resource.date | date: "%B %d, %Y" }}
-          </span>
+    <div class="section-heading">
+      <h2>
+        {% if category == "Research Note" %}
+          Research Notes
+        {% elsif category == "Research Paper" %}
+          Research Papers
+        {% elsif category == "Reference Material" %}
+          Reference Materials
+        {% elsif category == "Tool" %}
+          Tools & Resources
         {% endif %}
-      </div>
+      </h2>
+    </div>
 
-      <h3>
-        <a href="{{ resource.url | relative_url }}">
-          {{ resource.title }}
-        </a>
-      </h3>
+    {% for resource in category_resources %}
 
-      <p>{{ resource.description }}</p>
+      <article class="resource-card">
 
-      {% if resource.source %}
-        <div class="resource-source">
-          Source: {{ resource.source }}
+        <div class="resource-meta">
+          <span class="resource-type">{{ resource.resource_type }}</span>
+
+          {% if resource.date %}
+            <span class="resource-date">
+              {{ resource.date | date: "%B %d, %Y" }}
+            </span>
+          {% endif %}
         </div>
-      {% endif %}
 
-      <a href="{{ resource.url | relative_url }}" class="resource-link">
-        VIEW RESOURCE →
-      </a>
-    </article>
-  {% else %}
-    <p>No research notes have been published yet.</p>
-  {% endfor %}
-</section>
+        <h3>
+          <a href="{{ resource.url | relative_url }}">
+            {{ resource.title }}
+          </a>
+        </h3>
 
-  <section class="resource-section" data-category="papers">
-    <div class="section-heading">
-      <h2>Research Papers</h2>
-      <span>ACADEMIC & INDUSTRY RESEARCH</span>
-    </div>
+        <p>{{ resource.description }}</p>
 
-    <!-- Add papers you have written or discovered below -->
+        {% if resource.source %}
+          <div class="resource-source">
+            Source: {{ resource.source }}
+          </div>
+        {% endif %}
 
-  </section>
+        <a href="{{ resource.url | relative_url }}" class="resource-link">
+          VIEW RESOURCE →
+        </a>
 
-  <section class="resource-section" data-category="references">
-    <div class="section-heading">
-      <h2>Reference Materials</h2>
-      <span>GUIDES, FRAMEWORKS & PUBLICATIONS</span>
-    </div>
+      </article>
 
-  _resources/human-centric-detection-response-email-security-workflows.md
+    {% else %}
+      <p>No resources currently listed in this category.</p>
+    {% endfor %}
 
   </section>
 
-  <section class="resource-section" data-category="tools">
-    <div class="section-heading">
-      <h2>Tools & Resources</h2>
-      <span>PLATFORMS & RESEARCH RESOURCES</span>
-    </div>
-
-    <!-- Add tools and useful resources below -->
-
-  </section>
+{% endfor %}
 
   <p class="empty-message" id="empty-message">
     No resources are currently listed in this category.
