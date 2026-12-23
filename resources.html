@@ -161,13 +161,6 @@ permalink: /resources/
       font-size: 21px;
     }
 
-    .section-heading span {
-      color: #8793a1;
-      font-size: 11px;
-      letter-spacing: 1px;
-      font-weight: 700;
-    }
-
     .resource-card {
       padding: 23px 0;
       border-bottom: 1px solid #edf0f3;
@@ -230,6 +223,12 @@ permalink: /resources/
       font-size: 14px;
     }
 
+    .category-empty {
+      color: #8994a1;
+      font-size: 13px;
+      padding: 15px 0;
+    }
+
     footer {
       border-top: 1px solid #e5e9ee;
       padding: 30px 0;
@@ -281,7 +280,7 @@ permalink: /resources/
     <h1>Cyber Resources</h1>
     <p>
       A curated collection of cybersecurity research, reference materials,
-      technical papers, and resources. 
+      technical papers, and resources.
     </p>
   </div>
 </section>
@@ -297,108 +296,69 @@ permalink: /resources/
     </p>
   </div>
 
-  
-{% assign categories = "Research Note|Research Paper|Reference Material|Tool" | split: "|" %}
+  <!-- RESOURCE FILTER BUTTONS -->
 
-{% for category in categories %}
-
-  {% assign category_resources = site.resources | where: "resource_type", category | sort: "date" | reverse %}
-
-  <section class="resource-section"
-    data-category="{% if category == 'Research Note' %}notes{% elsif category == 'Research Paper' %}papers{% elsif category == 'Reference Material' %}references{% elsif category == 'Tool' %}tools{% endif %}">
-
-    <div class="section-heading">
-      <h2>
-        {% if category == "Research Note" %}
-          Research Notes
-        {% elsif category == "Research Paper" %}
-          Research Papers
-        {% elsif category == "Reference Material" %}
-          Reference Materials
-        {% elsif category == "Tool" %}
-          Tools & Resources
-        {% endif %}
-      </h2>
-    </div>
-
-    {% for resource in category_resources %}
-
-      <article class="resource-card">
-
-        <div class="resource-meta">
-          <span class="resource-type">{{ resource.resource_type }}</span>
-
-          {% if resource.date %}
-            <span class="resource-date">
-              {{ resource.date | date: "%B %d, %Y" }}
-            </span>
-          {% endif %}
-        </div>
-
-        <h3>
-          <a href="{{ resource.url | relative_url }}">
-            {{ resource.title }}
-          </a>
-        </h3>
-
-        <p>{{ resource.description }}</p>
-
-        {% if resource.source %}
-          <div class="resource-source">
-            Source: {{ resource.source }}
-          </div>
-        {% endif %}
-
-        <a href="{{ resource.url | relative_url }}" class="resource-link">
-          VIEW RESOURCE →
-        </a>
-
-      </article>
-
-    {% else %}
-      <p>No resources currently listed in this category.</p>
-    {% endfor %}
-
-  </section>
-
-{% endfor %}
-
-  <p class="empty-message" id="empty-message">
-    No resources are currently listed in this category.
-  </p>
-
-</main>
-
-<footer>
-  <div class="container">
-    © 2026 Lawless Security. Independent Cybersecurity Research.
+  <div class="filter-bar">
+    <button class="filter-button active" data-filter="all">ALL RESOURCES</button>
+    <button class="filter-button" data-filter="notes">RESEARCH NOTES</button>
+    <button class="filter-button" data-filter="papers">RESEARCH PAPERS</button>
+    <button class="filter-button" data-filter="references">REFERENCE MATERIALS</button>
+    <button class="filter-button" data-filter="tools">TOOLS &amp; RESOURCES</button>
   </div>
-</footer>
 
-<script>
-  const buttons = document.querySelectorAll('.filter-button');
-  const sections = document.querySelectorAll('.resource-section');
-  const emptyMessage = document.getElementById('empty-message');
+  <!-- AUTOMATIC RESOURCE CATEGORIES -->
 
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-      let visibleCount = 0;
+  {% assign categories = "Research Note|Research Paper|Reference Material|Tool" | split: "|" %}
 
-      buttons.forEach(item => item.classList.remove('active'));
-      button.classList.add('active');
+  {% for category in categories %}
 
-      sections.forEach(section => {
-        const show = filter === 'all' || section.dataset.category === filter;
-        section.style.display = show ? 'block' : 'none';
+    {% assign category_resources = site.resources | where: "resource_type", category | sort: "date" | reverse %}
 
-        if (show) visibleCount++;
-      });
+    <section class="resource-section"
+      data-category="{% if category == 'Research Note' %}notes{% elsif category == 'Research Paper' %}papers{% elsif category == 'Reference Material' %}references{% elsif category == 'Tool' %}tools{% endif %}">
 
-      emptyMessage.style.display = visibleCount === 0 ? 'block' : 'none';
-    });
-  });
-</script>
+      <div class="section-heading">
+        <h2>
+          {% if category == "Research Note" %}
+            Research Notes
+          {% elsif category == "Research Paper" %}
+            Research Papers
+          {% elsif category == "Reference Material" %}
+            Reference Materials
+          {% elsif category == "Tool" %}
+            Tools &amp; Resources
+          {% endif %}
+        </h2>
+      </div>
 
-</body>
-</html>
+      {% for resource in category_resources %}
+
+        <article class="resource-card">
+
+          <div class="resource-meta">
+            <span class="resource-type">{{ resource.resource_type }}</span>
+
+            {% if resource.date %}
+              <span class="resource-date">
+                {{ resource.date | date: "%B %d, %Y" }}
+              </span>
+            {% endif %}
+          </div>
+
+          <h3>
+            <a href="{{ resource.url | relative_url }}">
+              {{ resource.title }}
+            </a>
+          </h3>
+
+          {% if resource.description %}
+            <p>{{ resource.description }}</p>
+          {% endif %}
+
+          {% if resource.source %}
+            <div class="resource-source">
+              Source: {{ resource.source }}
+            </div>
+          {% endif %}
+
+          <a href="{{ resource.url | relative
