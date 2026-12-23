@@ -16,13 +16,6 @@ This resource examines the changing email security landscape, common challenges 
 
 Organizations are experiencing an increasingly complex email threat environment. Threats reaching employee inboxes include phishing, malware, business email compromise (BEC), and telephone-oriented attack delivery (TOAD).
 
-The threat distribution outlined in the source material includes:
-
-- **68%:** Phishing
-- **20%:** Malware
-- **8%:** Business email compromise (BEC)
-- **3.5%:** Telephone-oriented attack delivery (TOAD)
-
 Beyond traditional malicious emails, organizations must also contend with increasingly targeted attacks and disruptions to normal email operations.
 
 Common sources of email-related disruption include:
@@ -38,9 +31,7 @@ These challenges demonstrate that email security extends beyond blocking malicio
 
 Email remains an attractive attack vector because social engineering is relatively inexpensive for attackers to execute compared with the potential costs to the organization being targeted.
 
-The source material identifies email as the delivery method for 94% of attacks. It also highlights the growing use of encrypted email abuse and increasingly targeted campaigns.
-
-Artificial intelligence is adding another layer of complexity. According to the statistics presented in the source material, approximately 40% of BEC emails are now generated using AI.
+Artificial intelligence is adding another layer of complexity. 
 
 AI can support the creation of convincing fraudulent communications, including:
 
@@ -53,8 +44,6 @@ AI can support the creation of convincing fraudulent communications, including:
 
 These capabilities lower the barrier to producing convincing impersonation attempts and fraudulent business communications. Activities that previously required more time and effort can now be facilitated through readily accessible AI tools.
 
-The source material also reports a 45.8% increase in email threats delivered to users since 2023, raising concerns about the effectiveness of existing email security controls, including Microsoft 365 security capabilities.
-
 ## 3. Email Security Platform Architecture Options
 
 When evaluating email security platforms, organizations generally encounter two primary architectural approaches: Secure Email Gateways (SEGs) and API-based solutions, also referred to as Integrated Cloud Email Security (ICES).
@@ -63,7 +52,7 @@ When evaluating email security platforms, organizations generally encounter two 
 
 A Secure Email Gateway operates primarily before email delivery.
 
-In a traditional SEG architecture, an organization's MX records point to the gateway, which processes incoming email before it reaches the recipient's mailbox. These solutions may be delivered as cloud-based services or hosted infrastructure.
+In a traditional SEG architecture, an organization's MX (mail eXchange) records point to the gateway, which processes incoming email before it reaches the recipient's mailbox. These solutions may be delivered as cloud-based services or hosted infrastructure.
 
 Depending on the platform, SEG capabilities may also extend beyond initial delivery to include post-delivery protection and click-time inspection.
 
@@ -105,7 +94,7 @@ Neither architecture should be considered universally superior. The appropriate 
 
 ## 5. AI-Powered Email Threats
 
-Artificial intelligence is changing how threat actors create and deliver fraudulent communications. Two areas highlighted in the source material are QR-code scams and invoice scams.
+Artificial intelligence is changing how threat actors create and deliver fraudulent communications. Two areas of increased concern are QR-code scams and invoice scams.
 
 **QR-code scams:** Fraudulent QR codes can be incorporated into email communications to direct recipients toward malicious destinations.
 
