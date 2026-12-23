@@ -2,7 +2,7 @@
 layout: resource
 title: "Human-Centric Detection, Response, and Email Security Workflows"
 description: "An examination of post-delivery email security, employee-reported threats, remediation workflows, and operational challenges facing security teams."
-resource_type: "Reference Materials"
+resource_type: "Reference Material"
 date: 2026-12-22
 categories:
   - Email Security
